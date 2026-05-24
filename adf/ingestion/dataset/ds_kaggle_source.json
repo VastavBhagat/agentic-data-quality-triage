@@ -1,0 +1,17 @@
+{
+	"name": "ds_kaggle_source",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_Kaggle_API",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": "datasets/download/shrinivasv/retail-store-star-schema-dataset"
+			}
+		}
+	}
+}

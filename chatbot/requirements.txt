@@ -1,0 +1,5 @@
+streamlit>=1.37.0
+pandas>=2.2.2
+databricks-sql-connector>=3.2.0
+openai>=1.40.0
+pyarrow>=16.1.0

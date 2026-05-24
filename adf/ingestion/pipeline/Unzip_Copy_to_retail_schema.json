@@ -1,0 +1,65 @@
+{
+	"name": "Unzip_Copy_to_retail_schema",
+	"properties": {
+		"activities": [
+			{
+				"name": "Unzip_Copy_to_retail",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings",
+							"compressionProperties": {
+								"type": "ZipDeflateReadSettings"
+							}
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings",
+							"copyBehavior": "PreserveHierarchy"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "ds_from_raw_source",
+						"type": "DatasetReference",
+						"parameters": {
+							"container": "datalake",
+							"folder": "bronze/raw",
+							"file_name": "retail_store_data"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_raw_to_sink",
+						"type": "DatasetReference",
+						"parameters": {
+							"container": "datalake",
+							"folder": "bronze/retail_store_star_schema"
+						}
+					}
+				]
+			}
+		],
+		"annotations": []
+	}
+}

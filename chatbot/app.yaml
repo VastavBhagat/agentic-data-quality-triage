@@ -1,0 +1,22 @@
+command:
+  - streamlit
+  - run
+  - app.py
+  - --server.port
+  - "8000"
+  - --server.address
+  - 0.0.0.0
+
+env:
+  - name: DATABRICKS_HOST
+    valueFrom: databricks-host
+  - name: DATABRICKS_HTTP_PATH
+    valueFrom: databricks-http-path
+  - name: DATABRICKS_TOKEN
+    valueFrom: databricks-token
+  - name: AOAI_ENDPOINT
+    valueFrom: aoai-endpoint
+  - name: AOAI_API_KEY
+    valueFrom: aoai-api-key
+  - name: AOAI_DEPLOYMENT
+    valueFrom: aoai-deployment

@@ -1,0 +1,61 @@
+{
+	"name": "Copy_Data_From_Kaggle_to_raw",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy_File_From_Kaggle",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "HttpReadSettings",
+							"requestMethod": "GET",
+							"additionalHeaders": {
+								"value": "Authorization: @{concat('Basic ', base64('harishreddy98:KGAT_4b70325691f0c5aeac5f38762a573ec2'))}",
+								"type": "Expression"
+							}
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings"
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "ds_kaggle_source",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_adls_sink",
+						"type": "DatasetReference",
+						"parameters": {
+							"container": "datalake",
+							"folder": "bronze/raw",
+							"file_name": "retail_store_data"
+						}
+					}
+				]
+			}
+		],
+		"annotations": []
+	}
+}

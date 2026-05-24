@@ -1,0 +1,9 @@
+{
+	"name": "ilab7datafactory",
+	"location": "australiaeast",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "d60f291f-3fb3-47c5-bc11-7618ede64dc8",
+		"tenantId": "df55f124-50f2-42d3-8b8a-81a21e3cb055"
+	}
+}
