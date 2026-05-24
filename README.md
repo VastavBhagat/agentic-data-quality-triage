@@ -244,18 +244,3 @@ streamlit run app.py
 
 Set the required environment variables before running. The chatbot connects to Databricks SQL and Azure OpenAI at runtime.
 
----
-
-## Team
-
-| Name | Student ID | Main Contribution |
-|---|---|---|
-| Reddy Motuku | 25102841 | Data foundation, Bronze/Silver pipeline, SQL validation checks, Gold reporting tables |
-| Vastav Pradeep Bhagat | 25001520 | Issue injection, anomaly detection, Streamlit chatbot |
-| Brendan Mendes | 25682283 | Drift detection, root cause analysis, alert preparation |
-| Sai Prasad Kammari | 25693969 | RAG knowledge base, embeddings, action recommendation agent, Logic Apps alerts |
-| Sai Lokesh Arvapalli | 25598311 | DQ validation, ground truth labels, MLflow evaluation, impact ranking, LangGraph orchestration |
-
-University of Technology Sydney
-36127 Innovation Lab: Capstone Project
-Group iLab 07-1
